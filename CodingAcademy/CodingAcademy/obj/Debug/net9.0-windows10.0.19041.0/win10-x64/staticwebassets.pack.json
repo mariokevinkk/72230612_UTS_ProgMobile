@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "E:\\2025\\CodingAcademy\\CodingAcademy\\CodingAcademy\\wwwroot\\app.css",
+      "PackagePath": "staticwebassets\\app.css"
+    },
+    {
+      "Id": "E:\\2025\\CodingAcademy\\CodingAcademy\\CodingAcademy\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\staticwebassets\\msbuild.CodingAcademy.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\staticwebassets\\msbuild.CodingAcademy.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\staticwebassets\\msbuild.build.CodingAcademy.props",
+      "PackagePath": "build\\CodingAcademy.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\staticwebassets\\msbuild.buildMultiTargeting.CodingAcademy.props",
+      "PackagePath": "buildMultiTargeting\\CodingAcademy.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0-windows10.0.19041.0\\win10-x64\\staticwebassets\\msbuild.buildTransitive.CodingAcademy.props",
+      "PackagePath": "buildTransitive\\CodingAcademy.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
