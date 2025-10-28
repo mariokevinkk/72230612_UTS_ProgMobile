@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\CodingAcademy.Web.Client\CodingAcademy.Web.Client.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.5" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.10" />
   </ItemGroup>
 
 </Project>

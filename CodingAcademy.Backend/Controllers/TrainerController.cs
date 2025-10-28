@@ -1,16 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CodingAcademy.Backend.Data;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using CodingAcademy.Backend.Data;
+using CodingAcademy.Backend.DTOs;
 using CodingAcademy.Backend.Models;
-using CodingAcademy.Backend.DTOs; // Pastikan ini ada
 
-[Route("api/[controller]")]
+
 [ApiController]
+[Route("api/[controller]")]
 public class TrainerController : ControllerBase
 {
-    private readonly AppDbContext _context; // Variabel konteks
+    private readonly AppDbContext _context;
 
-    // Constructor untuk Dependency Injection (Mengatasi Warning CS8618)
     public TrainerController(AppDbContext context)
     {
         _context = context;
@@ -46,10 +46,10 @@ public class TrainerController : ControllerBase
     }
 
     // ------------------------------------
-    // READ BY ID (R) - YANG DIRUJUK OLEH POST
+    // READ BY ID (R)
     // ------------------------------------
-    [HttpGet("{id}")] // <-- Route yang unik dengan ID
-    public async Task<ActionResult<TrainerDto>> GetTrainer(int id) // <-- NAMA METODE HARUS 'GetTrainer'
+    [HttpGet("{id}")]
+    public async Task<ActionResult<TrainerDto>> GetTrainer(int id)
     {
         var trainer = await _context.Trainers
             .Include(t => t.Courses)
@@ -60,7 +60,6 @@ public class TrainerController : ControllerBase
             return NotFound();
         }
 
-        // Mapping Model ke DTO
         var trainerDto = new TrainerDto
         {
             Id = trainer.Id,
@@ -98,7 +97,6 @@ public class TrainerController : ControllerBase
         _context.Trainers.Add(trainer);
         await _context.SaveChangesAsync();
 
-        // Mapping Model yang sudah tersimpan kembali ke DTO Output
         var resultDto = new TrainerDto
         {
             Id = trainer.Id,
@@ -110,12 +108,73 @@ public class TrainerController : ControllerBase
             Courses = new List<CourseSimpleDto>()
         };
 
-        // BARIS PERBAIKAN: Merujuk ke fungsi GetTrainer(int id)
         return CreatedAtAction(nameof(GetTrainer), new { id = resultDto.Id }, resultDto);
     }
 
     // ------------------------------------
-    // UPDATE (U) dan DELETE (D)
+    // UPDATE (U) 
     // ------------------------------------
-    // ... (Tambahkan metode PutTrainer dan DeleteTrainer yang sudah Anda buat sebelumnya)
+    [HttpPut("{id}")]
+    public async Task<IActionResult> PutTrainer(int id, TrainerCreateUpdateDto trainerDto)
+    {
+        // Cari trainer berdasarkan ID
+        var trainer = await _context.Trainers.FindAsync(id);
+        if (trainer == null)
+        {
+            return NotFound(); // Jika trainer tidak ditemukan
+        }
+
+        // Update data trainer
+        trainer.Name = trainerDto.Name;
+        trainer.Email = trainerDto.Email;
+        trainer.Phone = trainerDto.Phone;
+        trainer.Address = trainerDto.Address;
+        trainer.Expertise = trainerDto.Expertise;
+
+        // Tandai entitas sebagai diubah
+        _context.Entry(trainer).State = EntityState.Modified;
+
+        try
+        {
+            // Simpan perubahan ke database
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!TrainerExists(id))
+            {
+                return NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        return NoContent(); // Jika berhasil, mengembalikan status NoContent (204)
+    }
+
+    // ------------------------------------
+    // DELETE (D)
+    // ------------------------------------
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteTrainer(int id)
+    {
+        var trainer = await _context.Trainers.FindAsync(id);
+        if (trainer == null)
+        {
+            return NotFound();
+        }
+
+        _context.Trainers.Remove(trainer);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    // Helper untuk memeriksa apakah trainer ada
+    private bool TrainerExists(int id)
+    {
+        return _context.Trainers.Any(e => e.Id == id);
+    }
 }

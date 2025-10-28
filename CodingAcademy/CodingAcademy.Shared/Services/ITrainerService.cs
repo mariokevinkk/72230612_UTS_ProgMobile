@@ -1,4 +1,4 @@
-﻿using CodingAcademy.Backend.DTOs;
+﻿
 using CodingAcademy.Shared.DTOs;
 
 namespace CodingAcademy.Shared.Services

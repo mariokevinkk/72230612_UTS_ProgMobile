@@ -1,6 +1,22 @@
 {
   "Files": [
     {
+      "Id": "E:\\2025\\CodingAcademy\\CodingAcademy\\CodingAcademy\\obj\\Debug\\net9.0-android\\scopedcss\\bundle\\CodingAcademy.styles.css",
+      "PackagePath": "staticwebassets\\CodingAcademy.styles.css"
+    },
+    {
+      "Id": "E:\\2025\\CodingAcademy\\CodingAcademy\\CodingAcademy\\wwwroot\\NewFolder\\course-icon.png",
+      "PackagePath": "staticwebassets\\NewFolder\\course-icon.png"
+    },
+    {
+      "Id": "E:\\2025\\CodingAcademy\\CodingAcademy\\CodingAcademy\\wwwroot\\NewFolder\\course-ison.png",
+      "PackagePath": "staticwebassets\\NewFolder\\course-ison.png"
+    },
+    {
+      "Id": "E:\\2025\\CodingAcademy\\CodingAcademy\\CodingAcademy\\wwwroot\\NewFolder\\trainer-icon.png",
+      "PackagePath": "staticwebassets\\NewFolder\\trainer-icon.png"
+    },
+    {
       "Id": "E:\\2025\\CodingAcademy\\CodingAcademy\\CodingAcademy\\wwwroot\\app.css",
       "PackagePath": "staticwebassets\\app.css"
     },

@@ -1,6 +1,7 @@
 ﻿using CodingAcademy.Shared.Models; // Agar tahu tipe data dasar
+using CodingAcademy.Shared.DTOs; // Untuk referensi DTO terkait
 
-namespace CodingAcademy.Backend.DTOs
+namespace CodingAcademy.Shared.DTOs
 {
     public class CourseDto
     {

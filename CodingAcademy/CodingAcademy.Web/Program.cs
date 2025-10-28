@@ -1,6 +1,6 @@
 using CodingAcademy.Shared.Services;
 using CodingAcademy.Web.Components;
-using CodingAcademy.Web.Services;
+//using CodingAcademy.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,10 +8,19 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddInteractiveWebAssemblyComponents();
+builder.Services.AddScoped(sp => new HttpClient
+{
+    BaseAddress = new Uri("http://localhost:5168/") // ganti sesuai API backend
+});
 
 // Add device-specific services used by the CodingAcademy.Shared project
-builder.Services.AddSingleton<IFormFactor, FormFactor>();
+//builder.Services.AddSingleton<IFormFactor, FormFactor>();
+builder.Services.AddScoped<IFormFactor, FormFactor>();
 
+//builder.Services.AddScoped<ICourseService, CourseService>();
+//builder.Services.AddScoped<ITrainerService, TrainerService>();
+builder.Services.AddScoped<ICourseService, CodingAcademy.Shared.Services.CourseService>();
+builder.Services.AddScoped<ITrainerService, CodingAcademy.Shared.Services.TrainerService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -1,25 +1,61 @@
-using Microsoft.EntityFrameworkCore;
-using CodingAcademy.Backend.Data; // Import namespace Data
+﻿using Microsoft.EntityFrameworkCore;
+using CodingAcademy.Backend.Data;
+using Microsoft.AspNetCore.Builder; // Diperlukan di beberapa versi .NET
 
 var builder = WebApplication.CreateBuilder(args);
 
+// =========================
+// 🧩 Database Configuration
+// =========================
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(connectionString));
-// Add services to the container.
+
+// =========================
+// 🌐 Add Controllers & CORS Services
+// =========================
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+// Mendaftarkan Layanan CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAllOrigins", policy =>
+    {
+        policy.WithOrigins(
+            "https://localhost:7037",
+            "http://localhost:7037",
+            "http://10.0.2.2:5168",
+            "http://<IP_KOMPUTER_LOKAL>:5168"
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials();
+    });
+});
+
+// =========================
+// 📘 Swagger / OpenAPI Services
+// =========================
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// =========================
+// ⚙️ Middleware pipeline
+// =========================
+
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection(); // Biarkan baris ini di-komen atau dihapus untuk menghindari warning di dev
+
+// ✅ Aktifkan CORS sebelum Authorization dan Controller Mapping
+app.UseCors("AllowAllOrigins");
 
 app.UseAuthorization();
 

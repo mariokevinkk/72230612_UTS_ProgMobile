@@ -1,4 +1,7 @@
 wwwroot\app.css
 wwwroot\index.html
-E:\2025\CodingAcademy\CodingAcademy\CodingAcademy\wwwroot\app.css
+wwwroot\NewFolder\course-icon.png
+wwwroot\NewFolder\course-ison.png
+wwwroot\NewFolder\trainer-icon.png
 E:\2025\CodingAcademy\CodingAcademy\CodingAcademy\wwwroot\index.html
+E:\2025\CodingAcademy\CodingAcademy\CodingAcademy\wwwroot\app.css

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CodingAcademy.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c61846d165bfa032dc14679c7ab47391779faa55")]
 [assembly: System.Reflection.AssemblyProductAttribute("CodingAcademy.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CodingAcademy.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

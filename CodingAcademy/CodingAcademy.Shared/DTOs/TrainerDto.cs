@@ -1,6 +1,6 @@
 ﻿using CodingAcademy.Shared.Models;
 
-namespace CodingAcademy.Backend.DTOs
+namespace CodingAcademy.Shared.DTOs
 {
     // DTO untuk response Trainer
     public class TrainerDto

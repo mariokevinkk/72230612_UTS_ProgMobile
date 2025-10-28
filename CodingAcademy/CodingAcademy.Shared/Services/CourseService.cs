@@ -1,4 +1,4 @@
-﻿using CodingAcademy.Backend.DTOs;
+﻿
 using CodingAcademy.Shared.DTOs;
 using System.Net.Http.Json;
 
@@ -34,6 +34,10 @@ namespace CodingAcademy.Shared.Services
         {
             var response = await _httpClient.DeleteAsync($"{BaseUrl}/{id}");
             response.EnsureSuccessStatusCode();
+        }
+        public async Task<List<TrainerSimpleDto>> GetTrainersAsync()
+        {
+            return await _httpClient.GetFromJsonAsync<List<TrainerSimpleDto>>("api/Trainer");
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using CodingAcademy.Backend.DTOs;
-using CodingAcademy.Shared.DTOs;
+﻿using CodingAcademy.Shared.DTOs;
 using System.Net.Http.Json;
 
 namespace CodingAcademy.Shared.Services
@@ -7,50 +6,47 @@ namespace CodingAcademy.Shared.Services
     public class TrainerService : ITrainerService
     {
         private readonly HttpClient _httpClient;
-        private const string BaseUrl = "api/Trainer"; // Endpoint API Trainer
 
-        // HttpClient diinjeksikan melalui Dependency Injection
         public TrainerService(HttpClient httpClient)
         {
             _httpClient = httpClient;
         }
 
-        // --- READ ALL ---
-        public async Task<List<TrainerDto>?> GetTrainersAsync() =>
-            await _httpClient.GetFromJsonAsync<List<TrainerDto>>(BaseUrl);
+        // Mendapatkan daftar trainer
+        public async Task<List<TrainerDto>?> GetTrainersAsync()
+        {
+            return await _httpClient.GetFromJsonAsync<List<TrainerDto>>("api/Trainer");
+        }
 
-        // --- READ BY ID ---
-        public async Task<TrainerDto?> GetTrainerByIdAsync(int id) =>
-            await _httpClient.GetFromJsonAsync<TrainerDto>($"{BaseUrl}/{id}");
+        // Mendapatkan trainer berdasarkan ID
+        public async Task<TrainerDto?> GetTrainerByIdAsync(int id)
+        {
+            return await _httpClient.GetFromJsonAsync<TrainerDto>($"api/Trainer/{id}");
+        }
 
-        // --- CREATE (POST) ---
+        // Membuat trainer baru
         public async Task<TrainerDto?> CreateTrainerAsync(TrainerCreateUpdateDto trainer)
         {
-            var response = await _httpClient.PostAsJsonAsync(BaseUrl, trainer);
-
-            // Melemparkan pengecualian jika kode status bukan 2xx (misalnya 400 atau 500)
-            response.EnsureSuccessStatusCode();
-
-            // Mengembalikan TrainerDto yang baru dibuat, termasuk ID yang di-generate
-            return await response.Content.ReadFromJsonAsync<TrainerDto>();
+            var response = await _httpClient.PostAsJsonAsync("api/Trainer", trainer);
+            if (response.IsSuccessStatusCode)
+            {
+                // Jika sukses, mengembalikan data trainer yang baru dibuat
+                return await response.Content.ReadFromJsonAsync<TrainerDto>();
+            }
+            return null;
         }
 
-        // --- UPDATE (PUT) ---
+        // Memperbarui data trainer
         public async Task UpdateTrainerAsync(int id, TrainerCreateUpdateDto trainer)
         {
-            var response = await _httpClient.PutAsJsonAsync($"{BaseUrl}/{id}", trainer);
+            await _httpClient.PutAsJsonAsync($"api/Trainer/{id}", trainer);
 
-            // EnsureSuccessStatusCode akan memverifikasi 204 No Content/200 OK
-            response.EnsureSuccessStatusCode();
         }
 
-        // --- DELETE ---
+        // Menghapus trainer
         public async Task DeleteTrainerAsync(int id)
         {
-            var response = await _httpClient.DeleteAsync($"{BaseUrl}/{id}");
-
-            // Memastikan kode status 204 No Content
-            response.EnsureSuccessStatusCode();
+            await _httpClient.DeleteAsync($"api/Trainer/{id}");
         }
     }
 }

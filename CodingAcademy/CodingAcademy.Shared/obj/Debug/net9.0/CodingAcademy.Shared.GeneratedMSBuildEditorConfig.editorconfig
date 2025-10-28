@@ -24,8 +24,40 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291bnRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Courses/CourseCreate.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291cnNlc1xDb3Vyc2VDcmVhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Courses/CourseDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291cnNlc1xDb3Vyc2VEZXRhaWxzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Courses/CourseEdit.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291cnNlc1xDb3Vyc2VFZGl0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Courses/CourseList.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291cnNlc1xDb3Vyc2VMaXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
 [E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Trainers/TrainerCreate.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVHJhaW5lcnNcVHJhaW5lckNyZWF0ZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Trainers/TrainerDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVHJhaW5lcnNcVHJhaW5lckRldGFpbHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Trainers/TrainerEdit.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVHJhaW5lcnNcVHJhaW5lckVkaXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Trainers/TrainerList.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVHJhaW5lcnNcVHJhaW5lckxpc3QucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [E:/2025/CodingAcademy/CodingAcademy/CodingAcademy.Shared/Pages/Weather.razor]
